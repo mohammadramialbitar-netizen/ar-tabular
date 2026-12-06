@@ -1,0 +1,103 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ar-tabular"
+dynamic = ["version"]
+description = "Arabic text normalization, fuzzy deduplication, and safe RTL Excel exporting for tabular data."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Mohammad Rami Albitar" },
+]
+
+keywords = [
+    "arabic",
+    "arabic-nlp",
+    "text-normalization",
+    "data-cleaning",
+    "deduplication",
+    "fuzzy-matching",
+    "excel",
+    "csv",
+    "rtl",
+    "pandas",
+    "openpyxl",
+]
+
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Text Processing",
+    "Topic :: Utilities",
+]
+
+dependencies = [
+    "pandas>=1.5",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8",
+]
+dev = [
+    "pytest>=8",
+    "build>=1.2",
+    "ruff>=0.6",
+    "twine>=6.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/mohammadramialbitar-netizen/ar-tabular"
+Documentation = "https://github.com/mohammadramialbitar-netizen/ar-tabular/tree/main/docs"
+Repository = "https://github.com/mohammadramialbitar-netizen/ar-tabular"
+Issues = "https://github.com/mohammadramialbitar-netizen/ar-tabular/issues"
+Changelog = "https://github.com/mohammadramialbitar-netizen/ar-tabular/blob/main/CHANGELOG.md"
+
+[project.scripts]
+ar-tabular = "ar_tabular.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "ar_tabular.__about__.__version__" }
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ar_tabular*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+ar_tabular = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py39"
+line-length = 105
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
